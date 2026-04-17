@@ -1,0 +1,31 @@
+import { client } from "@/sanity/lib/client";
+import { galleryImagesQuery } from "@/sanity/lib/queries";
+import { GalleryGrid } from "@/components/gallery/GalleryGrid";
+
+export const revalidate = 60;
+
+export const metadata = {
+  title: "Gallery | Make No Sense",
+  description: "Photos from the truck, the food, and the people — Make No Sense Nashville.",
+};
+
+export default async function GalleryPage() {
+  const images = await client.fetch(galleryImagesQuery);
+
+  return (
+    <div className="bg-char-black min-h-screen w-full">
+      {/* Page header */}
+      <div className="bg-mid-gray py-16 px-4 sm:px-6 lg:px-8 text-center">
+        <h1 className="font-display uppercase text-off-white text-5xl sm:text-6xl tracking-tight">
+          Gallery
+        </h1>
+        <div className="mx-auto mt-4 h-1 w-16 bg-truck-red rounded" />
+        <p className="mt-5 text-light-gray text-base">
+          From the truck to the table.
+        </p>
+      </div>
+
+      <GalleryGrid images={images ?? []} />
+    </div>
+  );
+}
